@@ -3,7 +3,7 @@
 Autor: Renan Martins
 
 ## O produto
-(uma frase: "um sistema para ___ que permite ___")
+(uma frase: "um sistema para cinemas que permite cadastro de clientes e ingressos")
 
 ## Telas do fluxo principal
 1. …
@@ -24,7 +24,7 @@ Autor: Renan Martins
 - Estado e onde ele mora: …
 
 ## Link do Figma
-(em casa: cole aqui o link de compartilhamento)
+[https://www.figma.com/design/C7PUsAOfiZ76a7vKL6J7YR/Projeto-2---Renan-Martins?node-id=0-1&t=vRJS1ZICxp9kklJx-1](https://www.figma.com/design/C7PUsAOfiZ76a7vKL6J7YR/Projeto-2---Renan-Martins?node-id=0-1&t=vRJS1ZICxp9kklJx-1)
 
 ## Teste com uma pessoa
-(em casa: quem testou e dois pontos em que ela travou)
+Matheus de Sousa Medeiros, travou no cadastro
