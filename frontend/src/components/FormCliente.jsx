@@ -1,15 +1,28 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 // Formulário controlado: o que está em cada campo mora no estado.
-// O formulário não sabe o que é "cadastrar": ele entrega os campos ao pai (onCadastrar).
-export default function FormCliente({ onCadastrar }) {
-  const [nome, setNome] = useState('');
-  const [cpf, setCpf] = useState('');
-  const [email, setEmail] = useState('');
+// Serve para cadastrar (cliente = null) e para editar (cliente = o que foi clicado).
+// O formulário não sabe o que é "salvar": ele entrega os campos ao pai (onSalvar).
+export default function FormCliente({ cliente, onSalvar, onCancelar }) {
+  // O valor inicial só é lido quando o componente NASCE.
+  // Por isso o pai troca a key quando muda o cliente em edição: nasce um formulário novo.
+  const [nome, setNome] = useState(cliente?.nome ?? '');
+  const [cpf, setCpf] = useState(cliente?.cpf ?? '');
+  const [email, setEmail] = useState(cliente?.email ?? '');
+  const [salvando, setSalvando] = useState(false);
+  const campoNome = useRef(null);
 
-  function handleSubmit(evento) {
+  // Semana 6: depois de clicar em Editar, o foco vai para o formulário.
+  // Mexer no DOM é efeito colateral: vai dentro de um useEffect.
+  useEffect(() => {
+    if (cliente) campoNome.current.focus();
+  }, [cliente]);
+
+  async function handleSubmit(evento) {
     evento.preventDefault(); // sem isto, o navegador recarrega a página
-    const deuCerto = onCadastrar({ nome, cpf, email });
+    setSalvando(true);
+    const deuCerto = await onSalvar({ nome, cpf, email });
+    setSalvando(false);
     if (deuCerto) {
       // Limpar o formulário é limpar o estado.
       setNome('');
@@ -27,6 +40,7 @@ export default function FormCliente({ onCadastrar }) {
           type="text"
           className="form-control"
           autoComplete="name"
+          ref={campoNome}
           value={nome}
           onChange={(evento) => setNome(evento.target.value)}
         />
@@ -54,7 +68,14 @@ export default function FormCliente({ onCadastrar }) {
           onChange={(evento) => setEmail(evento.target.value)}
         />
       </div>
-      <button type="submit" className="btn btn-primary">Cadastrar cliente</button>
+      <button type="submit" className="btn btn-primary" disabled={salvando}>
+        {salvando ? 'Salvando…' : cliente ? 'Salvar alterações' : 'Cadastrar cliente'}
+      </button>
+      {cliente && (
+        <button type="button" className="btn btn-link" onClick={onCancelar}>
+          Cancelar
+        </button>
+      )}
     </form>
   );
 }

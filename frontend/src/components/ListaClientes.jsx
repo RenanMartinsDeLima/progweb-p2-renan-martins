@@ -1,6 +1,6 @@
 import ItemCliente from './ItemCliente.jsx';
 
-export default function ListaClientes({ clientes, onRemover }) {
+export default function ListaClientes({ clientes, onEditar, onRemover }) {
   // Estado vazio (Semana 4): renderização condicional com um if antes do return.
   if (clientes.length === 0) {
     return (
@@ -26,7 +26,12 @@ export default function ListaClientes({ clientes, onRemover }) {
         <tbody>
           {/* Um array de clientes vira um array de <ItemCliente />. A key identifica cada um. */}
           {clientes.map((cliente) => (
-            <ItemCliente key={cliente.id} cliente={cliente} onRemover={onRemover} />
+            <ItemCliente
+              key={cliente.id}
+              cliente={cliente}
+              onEditar={onEditar}
+              onRemover={onRemover}
+            />
           ))}
         </tbody>
       </table>
